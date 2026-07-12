@@ -1,7 +1,9 @@
-#rhf {
-  display: block !important;
-}
+@media only screen and (min-width: 800px) {
+  #rhf {
+    display: block !important;
+  }
 
-html {
-  background: white !important;
+  html {
+    background: white !important;
+  }
 }

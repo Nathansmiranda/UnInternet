@@ -1,11 +1,4 @@
-::-webkit-scrollbar {
-  width: 15px !important;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: rgba(128, 128, 128, 0.594) !important;
-}
-
+/* Fade In */
 @keyframes transitionFade {
   0% {
     opacity: 0;
@@ -24,42 +17,68 @@ body {
   animation: transitionFade 3s ease-in-out;
 }
 
-.x78zum5.x1q0g3np.xl56j7k.xh8yej3.x1xy6bms {
+/* Reels */
+a[href='/reels/'],
+a[href="/reels/?hl=en"] {
   display: none !important;
 }
 
-footer {
+
+/* Message Notification Dot */
+.x1n7iir3.x4fivb0.xmn1u35.x10l6tqk.x1vjfegm ,
+
+/* Also From Meta */
+.xl5mz7h.xhuyl8g > :nth-child(2),
+
+/* Page Footer */
+.x78zum5.xdt5ytf.x1iyjqo2.xg6iff7 > :nth-child(2),
+
+/* Suggested People */
+.x1dr59a3.x13vifvy.x7vhb2i.x6bx242 > :nth-child(1) > :nth-child(2),
+
+/* Footer below suggested people */
+.x1dr59a3.x13vifvy.x7vhb2i.x6bx242 > :nth-child(1) > :nth-child(3),
+
+/* Messages Bubble */
+[data-pagelet='IGDChatTabsRootContentOffMsys'] ,
+
+/* Post Comments */
+._a9z6._a9za > :nth-child(3),
+
+/* Post Likes */
+.x12nagc.x182iqb8.xv54qhq.xf7dkkf,
+/* Post Numbers Home*/
+.x6s0dn4.xrvj5dj.x1o61qjw.x12nagc.x1gslohp > :nth-child(1) > :nth-child(2),
+.x6s0dn4.xrvj5dj.x1o61qjw.x12nagc.x1gslohp > :nth-child(1) > :nth-child(4),
+.x6s0dn4.xrvj5dj.x1o61qjw.x12nagc.x1gslohp > :nth-child(1) > :nth-child(6),
+
+/* Explore Recommendations */
+.x15mokao.x1ga7v0g.x16uus16.xbiv7yw.x5o85r1.xeo4mu6.x1vz142a.x18uqkz4.x1pv78wv.xghhx3z,
+/* Message Notes above inbox */
+[data-pagelet='IGDInboxThreadListScrollableAreaPagelet'] > :nth-child(1) {
   display: none !important;
 }
 
-a[href='/explore/'] {
-  display: none !important;
+[data-pagelet='IGDInboxThreadListScrollableAreaPagelet'] {
+  margin-top: 20px !important;
 }
 
-a[href='/reels/'] {
-  display: none !important;
+/* Display Name on Profile */
+.x98rzlu.xeuugli > :nth-child(1) {
+  display: flex !important;
 }
 
-._aac4 {
-  display: none !important;
-}
+/* Mobile */
+/* Reels */
+.x78zum5.xaw8158.xh8yej3 > :nth-child(3),
 
-.x9f619.xjbqb8w.x78zum5.x168nmei.x13lgxp2.x5pf9jr.xo71vjh.xdj266r.x1n2onr6.x1plvlek.xryxfnj.x1c4vz4f.x2lah0s.xdt5ytf.xqjyukv.x1qjc9v5.x1oa3qoh.x1nhvcw1 {
-  display: none !important;
-}
+/* Explore Recommendations */
+.x78zum5.xdt5ytf.x1iyjqo2.xdj266r.x11t971q.x4n8cb0.xvc5jky.x1ykew4q.xh8yej3.x19b80pe.xhae0no.xmjrnx3.x103t36t.xlph30v.x1e49onv.x57odl9.x1ugxg0y,
 
-.x78zum5.xaw8158.xh8yej3 div:nth-child(2) {
-  display: none !important;
-}
+/* Profile Red Dot */
+.x9f619.xxk0z11.xii2z7h.x11xpdln.x19c4wfv.xvy4d1p + div,
 
-.x78zum5.xaw8158.xh8yej3 div:nth-child(3) {
-  display: none !important;
-}
-
-.x9f619.xjbqb8w.x78zum5.x168nmei.x13lgxp2.x5pf9jr.xo71vjh.xwib8y2.x1y1aw1k.x1n2onr6.x1plvlek {
-  display: none !important;
-}
-
-.x1wl2bi0.x14yteff {
+/* Use The App */
+._acc8._abpk {
   display: none !important;
 }

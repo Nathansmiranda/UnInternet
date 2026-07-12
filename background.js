@@ -1,228 +1,260 @@
-function getUrlType (url) {
+function getUrlType(url) {
   const urlPatterns = [
-    'https://www.youtube.com/',
-    'https://www.youtube.com/watch*',
-    'https://www.youtube.com/*',
-    'https://m.youtube.com/*',
-    'https://www.instagram.com/',
-    'https://www.amazon.*/',
-    'https://www.amazon.*/ref=nav_logo',
-    'https://www.amazon\\..*/s.*',
-    'https://www.amazon.*/*'
-  ]
+    "https://www.youtube.com/",
+    "https://www.youtube.com/watch*",
+    "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
+    "https://www.instagram.com/*",
+    "https://www.amazon.*/",
+    "https://www.amazon.*/ref=nav_logo",
+    "https://www.amazon\\..*/s*",
+    "https://www.amazon.*/*",
+  ];
 
   for (let i = 0; i < urlPatterns.length; i++) {
-    const regex = new RegExp('^' + urlPatterns[i].replace('*', '.*') + '$')
+    const regex = new RegExp("^" + urlPatterns[i].replace("*", ".*") + "$");
     if (regex.test(url)) {
-      console.log(i)
-      return i
+      console.log(i);
+      return i;
     }
   }
-  //A different Url
-  return -1
+  // A different Url
+  return -1;
 }
 
-const contentScripts = [
-  'youtube_home.js',
-  'youtube_watch.js',
-  'youtube.js',
-  '',
-  '',
-  '',
-  '',
-  '',
-  ''
-]
+function getStyleType(urlType) {
+  if (urlType >= 0 && urlType <= 2) {
+    return 0;
+  } else if (urlType == 3) {
+    return 1;
+  } else if (urlType == 4) {
+    return 2;
+  } else if (urlType >= 5 && urlType <= 8) {
+    return 3;
+  }
+  return -1;
+}
 
 const styles = [
-  'youtube.css',
-  'youtube.css',
-  'youtube.css',
-  'youtube_mobile.css',
-  'instagram.css',
-  'amazon.css',
-  'amazon.css',
-  'amazon.css',
-  'amazon.css'
-]
+  "youtube.css",
+  "youtube_mobile.css",
+  "instagram.css",
+  "amazon.css",
+];
 
 const specificStyles = [
-  'youtube_home.css',
-  'youtube_watch.css',
-  '',
-  '',
-  '',
-  'amazon_home.css',
-  'amazon_home.css',
-  'amazon_browse.css',
-  'amazon_product.css'
-]
+  "youtube_home.css",
+  "",
+  "",
+  "",
+  "",
+  "amazon_home.css",
+  "amazon_home.css",
+  "amazon_browse.css",
+  "amazon_product.css",
+];
 
-/* async  */ function injectScripts (urlType, tabId) {
-  console.log(contentScripts[urlType])
-  if (contentScripts[urlType] != '') {
-    console.log('scripting')
-    chrome.scripting.executeScript({
-      target: { tabId: tabId, allFrames: true },
-      files: [contentScripts[urlType]],
-      injectImmediately: true
-    })
-  }
+function injectScripts(urlType, tabId) {
+  if (urlType == -1) return;
 
-  /*  await  */ chrome.scripting.insertCSS({
-    target: { tabId: tabId },
-    files: [styles[urlType]]
-  })
-
-  if (specificStyles[urlType] != '') {
-    console.log(specificStyles[urlType])
-
-    /*  await  */ chrome.scripting.insertCSS({
+  const styleType = getStyleType(urlType);
+  if (styleType == 0 || styleType == 1) {
+    chrome.scripting.insertCSS({
       target: { tabId: tabId },
-      files: [specificStyles[urlType]]
-    })
+      files: [styles[styleType]],
+    });
+    if (specificStyles[urlType] != "") {
+      chrome.scripting.insertCSS({
+        target: { tabId: tabId },
+        files: [specificStyles[urlType]],
+      });
+    }
+    chrome.storage.sync.get(["ytBlurEnabled"], function (result) {
+      const ytBlurEnabled =
+        result.ytBlurEnabled !== undefined ? result.ytBlurEnabled : false;
+      if (ytBlurEnabled) {
+        chrome.scripting.insertCSS({
+          target: { tabId: tabId },
+          files: ["blur.css"],
+        });
+      }
+    });
+    chrome.storage.sync.get(["ytDelayedClickEnabled"], function (result) {
+      const ytDelayedClickEnabled =
+        result.ytDelayedClickEnabled !== undefined
+          ? result.ytDelayedClickEnabled
+          : false;
+      if (ytDelayedClickEnabled) {
+        chrome.scripting.executeScript({
+          target: { tabId: tabId, allFrames: true },
+          files: ["clickDelay.js"],
+          injectImmediately: true,
+        });
+      }
+    });
+    chrome.storage.sync.get(["ytCommentsEnabled"], function (result) {
+      const ytCommentsEnabled =
+        result.ytCommentsEnabled !== undefined
+          ? result.ytCommentsEnabled
+          : false;
+      if (!ytCommentsEnabled) {
+        chrome.scripting.insertCSS({
+          target: { tabId: tabId },
+          files: ["ytComments.css"],
+        });
+      }
+    });
+  } else if (styleType == 2) {
+    chrome.scripting.insertCSS({
+      target: { tabId: tabId },
+      files: [styles[styleType]],
+    });
+    chrome.storage.sync.get(["instaBlurEnabled"], function (result) {
+      const instaBlurEnabled =
+        result.instaBlurEnabled !== undefined ? result.instaBlurEnabled : false;
+      if (instaBlurEnabled) {
+        chrome.scripting.insertCSS({
+          target: { tabId: tabId },
+          files: ["blur.css"],
+        });
+      }
+    });
+    chrome.storage.sync.get(["instaDelayedClickEnabled"], function (result) {
+      const instaDelayedClickEnabled =
+        result.instaDelayedClickEnabled !== undefined
+          ? result.instaDelayedClickEnabled
+          : false;
+      if (instaDelayedClickEnabled) {
+        chrome.scripting.executeScript({
+          target: { tabId: tabId, allFrames: true },
+          files: ["clickDelay.js"],
+          injectImmediately: true,
+        });
+      }
+    });
+    chrome.storage.sync.get(["instaChoppyVideoEnabled"], function (result) {
+      const instaChoppyVideoEnabled =
+        result.instaChoppyVideoEnabled !== undefined
+          ? result.instaChoppyVideoEnabled
+          : false;
+      if (instaChoppyVideoEnabled) {
+        chrome.scripting.executeScript({
+          target: { tabId: tabId, allFrames: true },
+          files: ["choppyVideo.js"],
+          injectImmediately: true,
+        });
+      }
+    });
+    chrome.storage.sync.get(["instaStoriesEnabled"], function (result) {
+      const instaStoriesEnabled =
+        result.instaStoriesEnabled !== undefined
+          ? result.instaStoriesEnabled
+          : false;
+      if (!instaStoriesEnabled) {
+        chrome.scripting.insertCSS({
+          target: { tabId: tabId },
+          files: ["instaStories.css"],
+        });
+      }
+    });
+    chrome.storage.sync.get(["instaPostsEnabled"], function (result) {
+      const instaPostsEnabled =
+        result.instaPostsEnabled !== undefined
+          ? result.instaPostsEnabled
+          : false;
+      if (!instaPostsEnabled) {
+        chrome.scripting.insertCSS({
+          target: { tabId: tabId },
+          files: ["instaPosts.css"],
+        });
+      }
+    });
+  } else if (styleType == 3) {
+    chrome.storage.sync.get(["amazonEnabled"], function (result) {
+      const amazonEnabled =
+        result.amazonEnabled !== undefined ? result.amazonEnabled : true;
+
+      if (amazonEnabled) {
+        chrome.scripting.insertCSS({
+          target: { tabId: tabId },
+          files: [styles[styleType]],
+        });
+        if (specificStyles[urlType] != "") {
+          console.log(specificStyles[urlType]);
+
+          chrome.scripting.insertCSS({
+            target: { tabId: tabId },
+            files: [specificStyles[urlType]],
+          });
+        }
+      }
+    });
   }
 }
 
-/* async */ function removeScripts (urlType, tabId) {
-  console.log(contentScripts[urlType])
-  if (contentScripts[urlType] != '') {
-    console.log('removing scripts')
-    /* chrome.scripting.executeScript({
-      target: { tabId: tabId, allFrames: true },
-      files: [contentScripts[urlType]],
-      injectImmediately: true
-    }) */
-  }
+function removeScripts(urlType, tabId) {
+  console.log(contentScripts[urlType]);
 
+  const styleType = getStyleType(urlType);
   /*  await  */ chrome.scripting.removeCSS({
     target: { tabId: tabId },
-    files: [styles[urlType]]
-  })
+    files: [styles[styleType]],
+  });
 
-  if (specificStyles[urlType] != '') {
-    console.log(specificStyles[urlType])
+  if (specificStyles[urlType] != "") {
+    console.log(specificStyles[urlType]);
 
     /* await */ chrome.scripting.removeCSS({
       target: { tabId: tabId },
-      files: [specificStyles[urlType]]
-    })
+      files: [specificStyles[urlType]],
+    });
   }
 }
 
 //On Url Change
 chrome.tabs.onUpdated.addListener(function (tabId, changeInfo, tab) {
   if (changeInfo.url) {
-    console.log(changeInfo.url)
+    console.log(changeInfo.url);
 
-    var urlType = getUrlType(changeInfo.url)
-    console.log(urlType)
+    var urlType = getUrlType(changeInfo.url);
+    console.log(urlType);
 
-    if (urlType >= 0 && urlType <= 3) {
-      chrome.storage.sync.get(['yt_enabled']).then(result => {
-        if (
-          result['yt_enabled'] == true ||
-          typeof result['yt_enabled'] === 'undefined'
-        ) {
-          injectScripts(urlType, tabId)
-        }
-      })
-    }
-
-    if (urlType == 4) {
-      chrome.storage.sync.get(['insta_enabled']).then(result => {
-        if (
-          result['insta_enabled'] == true ||
-          typeof result['insta_enabled'] === 'undefined'
-        ) {
-          injectScripts(urlType, tabId)
-        }
-      })
-    }
-
-    if (urlType >= 5 && urlType <= 8) {
-      chrome.storage.sync.get(['amazon_enabled']).then(result => {
-        if (
-          result['amazon_enabled'] == true ||
-          typeof result['amazon_enabled'] === 'undefined'
-        ) {
-          injectScripts(urlType, tabId)
-        }
-      })
-    }
+    injectScripts(urlType, tabId);
   }
-})
+});
 
 //On Reload
-chrome.webNavigation.onCommitted.addListener(details => {
-  if (['reload'].includes(details.transitionType)) {
-    console.log(details.url)
-    let tabId = details.tabId
+chrome.webNavigation.onCommitted.addListener((details) => {
+  if (["reload"].includes(details.transitionType)) {
+    console.log(details.url);
+    let tabId = details.tabId;
 
-    var urlType = getUrlType(details.url)
-    console.log(urlType)
+    var urlType = getUrlType(details.url);
+    console.log(urlType);
 
-    if (urlType >= 0 && urlType <= 3) {
-      chrome.storage.sync.get(['yt_enabled']).then(result => {
-        if (
-          result['yt_enabled'] == true ||
-          typeof result['yt_enabled'] === 'undefined'
-        ) {
-          injectScripts(urlType, tabId)
-        }
-      })
-    }
-
-    if (urlType == 4) {
-      chrome.storage.sync.get(['insta_enabled']).then(result => {
-        if (
-          result['insta_enabled'] == true ||
-          typeof result['insta_enabled'] === 'undefined'
-        ) {
-          injectScripts(urlType, tabId)
-        }
-      })
-    }
-
-    if (urlType >= 5 && urlType <= 8) {
-      chrome.storage.sync.get(['amazon_enabled']).then(result => {
-        if (
-          result['amazon_enabled'] == true ||
-          typeof result['amazon_enabled'] === 'undefined'
-        ) {
-          injectScripts(urlType, tabId)
-        }
-      })
+    if (urlType >= 0 && urlType <= 8) {
+      injectScripts(urlType, tabId);
     }
   }
-})
+});
 
-//On enabled or disabled in options
-chrome.runtime.onMessage.addListener(function (message, sender, sendResponse) {
-  chrome.tabs.query({}, function (tabs) {
-    tabs.forEach(function (tab) {
-      console.log(tab.url)
-      const type = getUrlType(tab.url)
+//On enabled in extensions page
+chrome.tabs.query({}, function (tabs) {
+  tabs.forEach(function (tab) {
+    console.log("Tab URL:", tab.url);
+    var urlType = getUrlType(tab.url);
 
-      if (type >= 0 && type <= 3) {
-        if (message.action == 'yt_enabled') {
-          injectScripts(type, tab.id)
-        } else if (message.action == 'yt_disabled') {
-          removeScripts(type, tab.id)
-        }
-      } else if (type == 4) {
-        if (message.action == 'insta_enabled') {
-          injectScripts(type, tab.id)
-        } else if (message.action == 'insta_disabled') {
-          removeScripts(type, tab.id)
-        }
-      } else if (type >= 5) {
-        if (message.action == 'amazon_enabled') {
-          injectScripts(type, tab.id)
-        } else if (message.action == 'amazon_disabled') {
-          removeScripts(type, tab.id)
-        }
-      }
-    })
-  })
-})
+    if (urlType >= 0 && urlType <= 8) {
+      injectScripts(urlType, tab.id);
+    }
+
+    chrome.scripting
+      .executeScript({
+        target: { tabId: tab.id },
+        files: ["blackWhite.js"],
+      })
+      .catch((err) => {
+        console.warn(`Could not inject grayscale ${tab.id}:`, err);
+      });
+  });
+});

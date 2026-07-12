@@ -1,0 +1,7 @@
+img,
+video,
+canvas,
+[style*='background-image'] {
+  filter: blur(1px) !important;
+  transition: filter 0.2s ease-in-out;
+}

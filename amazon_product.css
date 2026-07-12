@@ -1,11 +1,25 @@
-#rhf {
-  display: block !important;
+@media only screen and (min-width: 800px) {
+  #rhf {
+    display: block !important;
+  }
+
+  html {
+    background: white !important;
+  }
+
+  .a-price-fraction {
+    display: inline !important;
+  }
+
+  .a-truncate {
+    display: block !important;
+  }
+
+  span.a-letter-space + span {
+    display: inline !important;
+  }
 }
 
-html {
-  background: white !important;
-}
-
-.a-price-fraction {
-  display: inline !important;
+#adLink {
+  display: none !important;
 }

@@ -1,3 +1,4 @@
+@media only screen and (min-width: 800px) {
 @keyframes transitionFade {
   0% {
     opacity: 0;
@@ -46,4 +47,5 @@ body {
 
 #nav-global-location-slot {
   translate: -210px !important;
+}
 }

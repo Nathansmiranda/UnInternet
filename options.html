@@ -2,309 +2,287 @@
 <html>
 
 <head>
-    <title>Thrive</title>
-    <link rel="icon" href="images/thrive_icon_16.png" type="image/x-icon">
-
-    <style>
-        body {
-            background-color: rgba(0, 0, 0, 0.877);
-            color: rgba(255, 255, 255, 0.89);
-            padding-left: 200px;
-            /* padding-right: 300px; */
-            padding-top: 50px;
-            padding-bottom: 100px;
-            font-size: 17px;
-            font-family: "Segoe UI", sans-serif;
-
-        }
-
-        *:focus {
-            outline: none;
-        }
-
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background-color: rgba(100, 100, 100, 0.594);
-            border-radius: 20px;
-        }
-
-        .icon {
-            display: inline-block;
-            vertical-align: middle;
-            margin-right: 10px;
-        }
-
-        h1 {
-            display: inline;
-        }
-
-        .center {
-            text-align: center;
-            vertical-align: middle;
-        }
-
-        .divSpace {
-            margin-bottom: 50px;
-        }
-
-        .sizedBox {
-            height: 20px;
-        }
-
-        .card {
-            background-color: rgba(128, 128, 128, 0.249);
-            height: 160px;
-            width: 300px;
-            margin: 20px 20px 20px 0;
-            padding: 25px;
-            display: inline-block;
-            vertical-align: top;
-            border-radius: 10px;
-            box-shadow: 2px 2px 10px 3px rgba(0, 0, 0, 0.39);
-        }
-
-        h3 {
-            display: inline;
-            margin-left: 5px;
-            vertical-align: top;
-        }
-
-        img {
-            vertical-align: middle;
-        }
-
-        .profilePic {
-            height: 70px;
-            width: 70px;
-            border-radius: 50%;
-            background-image: url("images/nathan_pic.jpg");
-            background-size: cover;
-            background-position: center;
-            display: inline-block;
-            margin-right: 20px;
-        }
-
-        a {
-            text-decoration: none;
-            color: lightblue;
-        }
-
-        .toggle {
-            position: relative;
-            width: 46px;
-            height: 27px;
-            vertical-align: top;
-            float: right;
-            border-radius: 34px;
-            background-color: #a2a2a2;
-            transition: 0.4s;
-        }
-
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            background-color: white;
-            transition: 0.4s;
-            border-radius: 34px;
-            width: 16px;
-            height: 16px;
-            left: 4px;
-            bottom: 4px;
-            top: 4px;
-        }
-
-        #popupContainer {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            justify-content: center;
-            align-items: center;
-        }
-
-        #popupCard {
-            background-color: rgb(71, 71, 71);
-            height: 280px;
-            width: 500px;
-            padding: 20px;
-            border-radius: 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-            text-align: center;
-            position: fixed;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-        }
-
-        #popupCard.active {
-            opacity: 1;
-        }
-
-        textarea {
-            resize: none;
-            font-size: large;
-            font-weight: 600;
-            white-space: pre-wrap;
-            width: 300px;
-            padding: 20px;
-            border-radius: 10px;
-            max-lines: 4;
-        }
-
-        .button {
-            margin: 20px;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: medium;
-            font-weight: 600;
-            box-shadow: 2px 2px 10px 3px rgba(0, 0, 0, 0.39);
-        }
-    </style>
+    <link rel="stylesheet" type="text/css" href="options.css">
+    <title>UnInternet</title>
+    <link rel="icon" href="images/UnInternet_128.png" type="image/x-icon">
 </head>
 
 <body>
-    <div class="center divSpace" style="padding-right: 200px;">
-        <img class="icon" src="images/thrive_icon_128.png" alt="Icon" height="60px">
-        <h1 class="center">
-            Thrive
-        </h1>
+    <div class="header-container">
+        <img class="icon main-logo" src="images/UnInternet_128.png">
+        <h1 class="main-title" style="margin-right: 50px;">UnInternet</h1>
     </div>
 
-    <p>Thrive removes feed recommendation, allowing you to focus and use the internet with intention</p>
+    <div style="margin-bottom: 15px;">
+        <div class="card card-box">
+            <div class="card-content-align">
+                <img class="platform-logo" src="images/YT_logo.png" alt="YouTube logo">
+                <h3>Youtube</h3>
+            </div>
 
+            <div class="toggle-row">
+                <span class="toggle-label">Black & White</span>
+                <label class="switch">
+                    <input id="ytBlackWhiteToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Blur Images & Videos</span>
+                <label class="switch">
+                    <input id="ytBlurToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Delayed Click</span>
+                <label class="switch">
+                    <input id="ytDelayedClickToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Show Comments</span>
+                <label class="switch">
+                    <input id="ytCommentsToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
 
-    <div class="card">
-        <div>
-            <img src="images/YT_logo.png" alt="youtube logo" height="20px">
-            <h3>Youtube</h3>
-
-            <button id="yt_toggle" class="toggle">
-                <span class="slider"></span>
-            </button>
-            <script src="options.js"></script>
         </div>
 
-        <p>Removes feed, shorts and explore<br>Rounds corner edges on videos<br>Animation on video
-            fullscreen<br>Simplifies home UI</p>
-
-    </div>
-
-    <div class="card">
-        <div>
-            <img style="background-color: white; border-radius: 7px;" src="images/insta_logo.png" alt="instagram logo"
-                height="25px">
-            <h3 style="margin-left: 10px;">Instagram</h3>
-
-            <button id="insta_toggle" class="toggle">
-                <span class="slider"></span>
-            </button>
-            <script src="options.js"></script>
+        <div class="card card-box">
+            <div class="card-content-align">
+                <img class="platform-logo logo-insta" src="images/insta_logo.png" alt="Instagram logo">
+                <h3 class="platform-label-spaced">Instagram</h3>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Black & White</span>
+                <label class="switch">
+                    <input id="instaBlackWhiteToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Blur Images & Videos</span>
+                <label class="switch">
+                    <input id="instaBlurToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Delayed Click</span>
+                <label class="switch">
+                    <input id="instaDelayedClickToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Choppy Video</span>
+                <label class="switch">
+                    <input id="instaChoppyVideoToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Show Stories</span>
+                <label class="switch">
+                    <input id="instaStoriesToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-row">
+                <span class="toggle-label">Show Posts</span>
+                <label class="switch">
+                    <input id="instaPostsToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
         </div>
 
-        <p>Removes feed, stories, reels and explore<br>Simplifies home UI</p>
+        <div class="card card-box">
+            <div class="card-content-align" style="margin-top: 6px;">
+                <img class="platform-logo" style="opacity: 0.8;" src="images/amazon_logo.png" alt="Amazon logo">
+            </div>
 
-    </div>
-
-    <div class="card">
-        <div>
-            <img style="border-radius: 7px;" src="images/amazon_logo.png" alt="instagram logo" height="25px">
-
-            <button id="amazon_toggle" class="toggle">
-                <span class="slider"></span>
-            </button>
-            <script src="options.js"></script>
-        </div>
-
-        <p>Removes home recommendations<br>Removes decimal price tag on search, excess delivery details<br>Simplifies UI
-
-        </p>
-
-    </div>
-
-    <div id="popupContainer">
-        <div id="popupCard">
-            <h3>Just to make sure this is really what you want,</h3>
-            <br>
-            <h3>type this out</h3>
-            <div style="height: 20px;"></div>
-            <textarea type="text" id="textInput" rows="4" cols="1" autofocus
-                placeholder="I have taken a deep breath and I choose to get feed recommendations"></textarea>
-            <br>
-            <button id="checkButton" class="button"
-                style="display: inline-block; padding-left: 30px; padding-right: 30px;">Check</button>
-
-            <button id="closeButton" class="button"
-                style="display: inline-block; color: white; background-color: #13b373;">I'm better
-                than this</button>
+            <span class="toggle-label" style="margin: 5px 0px 10px 7px">Black & White Always Off</span>
+            <div class="toggle-row">
+                <span class="toggle-label">UnInternet UI</span>
+                <label class="switch">
+                    <input id="amazonToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
         </div>
     </div>
 
-    <br><br>
+    <div style="display: flex;">
+        <div class="card" style="height: auto;">
 
-    <div>
-        Enjoying Thrive?
-        <a href="https://chrome.google.com/webstore/detail/thrive/ihgeijoonjmdfkamhpgoedplnmbencgd?utm_source=ext_sidebar&hl=en-US"
-            target="_blank" style="display: inline;">Leave
-            a review</a>
-    </div>
-    <br>
+            <div class="toggle-row"
+                style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 20px;">
 
-    <h3 style="display: block;">Talk to me with feedback and ideas!</h3>
+                <h3 style="margin: 0">Black & White Filter</h3>
 
-    <div><span style="display: inline-block; margin-right: 150px;">
-            <span class="profilePic"></span>
-            <span style="display: inline-block; vertical-align: top; margin-top: 10px;">
-                Nathan Miranda
+                <label class="switch">
+                    <input id="webBlackWhiteToggle" type="checkbox" class="checkbox">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <h3 style="margin-left: 8px;">Colored Sites</h3>
+
+            <div class="input-row">
+                <input id="site-input" type="text" class="site-input" placeholder="example.com">
+                <button id="saveBtn" class="btn-circle btn-add">
+                    <svg xmlns="http://w3.org" viewBox="0 0 24 24" class="plus-icon">
+                        <path d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z" />
+                    </svg>
+                </button>
+            </div>
+            <div id="colored-sites-list"></div>
+
+        </div>
+
+        <div class="card"
+            style="height: auto; display: flex; flex-direction: row; align-items: center; gap: 15px; margin-left: 30px;">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <img class="phone" src="images/phone.png">
                 <br>
-                <a style="display: inline-block; margin-top: 3px;"
-                    href="mailto:nathansmiranda@gmail.com">nathansmiranda@gmail.com</a>
+                <img src="images/quetta.png" style="width: 40px; height: auto; border-radius: 5px;">
+            </div>
+            <div>
+                <h3>UnInternet Mobile</h3>
+                <div class="recommendation-info">
+                    <span style="font-size: 16px;">
+                        Apps can't be modified like websites. Uninstall/disable addictive apps &
+                        use their websites instead.
+                        <br>Chrome Mobile doesn't support extensions, Quetta Browser is a great
+                        alternative that does.
+                        <br>
+
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <span class="top-centered-span">
+        <a href="https://chromewebstore.google.com/detail/uninternet/ihgeijoonjmdfkamhpgoedplnmbencgd?utm_source=ext_sidebar&hl=en-US"
+            target="_blank" class="card" style="width: 200px; display: block; text-decoration: none; color: unset;">
+
+            <h3 class="card-heading">Enjoying UnInternet?
+                Leave a review</h3>
+            <div style="height: 20px;"></div>
+
+            <svg class="star-svg" xmlns="http://w3.org" viewBox="0 0 24 24">
+                <path
+                    d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z" />
+            </svg>
+            <svg class="star-svg" xmlns="http://w3.org" viewBox="0 0 24 24">
+                <path
+                    d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z" />
+            </svg>
+            <svg class="star-svg" xmlns="http://w3.org" viewBox="0 0 24 24">
+                <path
+                    d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z" />
+            </svg>
+            <svg class="star-svg" xmlns="http://w3.org" viewBox="0 0 24 24">
+                <path
+                    d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z" />
+            </svg>
+            <svg class="star-svg" xmlns="http://w3.org" viewBox="0 0 24 24">
+                <path
+                    d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z" />
+            </svg>
+        </a>
+
+        <div class="card">
+            <h3 class="card-heading">Talk to me with feedback and ideas!</h3>
+            <div style="height: 20px;"></div>
+            <div class="profile-core-row">
+                <div class="profile-pic"></div>
+                <div class="profile-info">
+                    <div>Nathan Miranda</div>
+                    <div class="email-link">
+                        <svg class="mail-svg" xmlns="http://w3.org" viewBox="0 0 24 24" width="22" height="22">
+                            <path
+                                d="M22 4H2C0.9 4 0 4.9 0 6V18C0 19.1 0.9 20 2 20H22C23.1 20 24 19.1 24 18V6C24 4.9 23.1 4 22 4ZM20.6 6L12 11.2L3.4 6H20.6ZM22 18H2V8L12 14L22 8V18Z" />
+                        </svg>
+                        <span>nathansmiranda@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="donation-info-header">
+                <h3 class="card-heading">Help Support UnInternet!</h3>
+                <p class="donation-tagline">It really makes a difference.</p>
+            </div>
+            <div class="donation-content-row">
+
+                <a href="https://buymeacoffee.com/shaydenthechimp" class="coffee-image-link" target="_blank">
+                    <img class="coffee-btn-img" src="images/buymeacoffee.png" alt="Buy Me a Coffee">
+                </a>
+                <div class="donation-info">
+                    <div class="goal-container">
+                        <div class="goal-text-row">
+                            <span class="goal-label">Donation Goal</span>
+                            <span class="goal-percentage">60%</span>
+                        </div>
+                        <div class="progress-bar-track">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <span class="goal-subtext">$30 / $50 monthly</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </span>
+
+    <div style="display: flex;">
+        <div class="card" style="width: 200px; height: auto; margin-right: 40px;">
+            <h3 class="card-heading" style="margin-bottom: 15px; margin-left: 23px;">Contribute Code</h3>
+            <a href="https://github.com/Nathansmiranda/UnInternet" class="coffee-image-link coffee-btn-img" target="_blank" style="height: auto; background-color: black; border-radius: 12px; padding: 12px; display: inline-flex; align-items: center;
+    justify-content: center;">
+                <img class="coffee-btn-img" src="images/github.png" style="height: 25px;">
+            </a>
+        </div>
+        <div class="card"
+            style="height: auto; display: flex; flex-direction: row; align-items: center; gap: 17px; margin-right: 40px;">
+
+            <svg xmlns="http://w3.org" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F59E0B"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lightbulb"
+                style="flex-shrink: 0;">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path
+                    d="M15.09 14c.18-.9.65-1.66 1.35-2.34 1-1 1.56-2.36 1.56-3.76 0-3.31-2.69-6-6-6s-6 2.69-6 6c0 1.4.56 2.76 1.56 3.76.7.68 1.17 1.44 1.35 2.34">
+                </path>
+            </svg>
+            <div>
+                Try keeping your phone & laptop in your car or vehicle before you go to bed.
+            </div>
+        </div>
+
+
+        <a href="https://chrome.google.com/webstore/detail/wikiwand-wikipedia-modern/emffkefkbkpkgpdeeooapgaicgmcbolj"
+            target="_blank" class="card"
+            style="height: auto; display: flex; flex-direction: row; align-items: center; gap: 20px; text-decoration: none; color: inherit; cursor: pointer;">
+
+            <img src="images/wikiwand.jfif" style="width: 40px; height: auto; border-radius: 5px;" alt="">
+
+            <span>
+                If you like modernized UIs for the internet, you'd love Wikiwand!
             </span>
-        </span>
-        <span style="display: inline-block; color: grey;">
 
-            <a href="https://www.buymeacoffee.com/nathansmiranda" class="button" target="_blank"
-                style=" display: inline-block; margin-bottom: 10px; padding: 0;">
-                <img style="border-radius: 7px;" src="images/buymeacoffee.png" alt="buymeacoffee" height="50px"></a>
-            <br>
-            It really makes a difference.
-        </span>
+        </a>
     </div>
 
-    <br>
-    <br>
-    <!-- <img style=" margin-right: 15px; vertical-align: top;" src="images/phone.png" alt="Phone" height="80px"> -->
-    <div><img style="border-radius: 50px; margin-right: 15px; vertical-align: top;" src="images/kiwi.png"
-            alt="Kiwi Broswer" height="40px">
-        <span style="display: inline-block; color: grey;">Kiwi Broswer allows you to use chrome extensions on your
-            phone. Chrome for
-            mobile
-            doesn't allow
-            extensions.<br>If
-            you want to use the internet distraction free on your phone too, I highly recommend it.</span>
-
-    </div>
-    <br>
-    <br>
-    <span style="color: grey;">If you like modernized UIs for the
-        internet, you'd love</span>
-
-    <a href="https://chrome.google.com/webstore/detail/wikiwand-wikipedia-modern/emffkefkbkpkgpdeeooapgaicgmcbolj"
-        target="_blank" style="display: inline; margin-top: 3px;">
-        Wikiwand</a>!
-    <br>
-    <br>
-
-    <a href="https://github.com/Nathansmiranda/thrive" class="button" target="_blank" style=" display: inline-block; 
-            margin-bottom: 10px; padding: 10px; border-radius: 10px;
-            background-color: rgba(128, 128, 128, 0.249);">
-        <img style="border-radius: 7px;" src="images/github.png" alt="github" height="30px"></a>
-
+    <script src="options.js"></script>
 </body>
 
 </html>

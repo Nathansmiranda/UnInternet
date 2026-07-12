@@ -2,11 +2,27 @@
   display: none !important;
 }
 
-/* .pivot-shorts */
-ytm-pivot-bar-renderer ytm-pivot-bar-item-renderer:nth-child(2) {
+/* Shorts Tab */
+ytm-pivot-bar-renderer ytm-pivot-bar-item-renderer:nth-child(2),
+
+/* Hides Recommendations */
+.tab-content[tab-title='Home'],
+
+ytm-item-section-renderer[data-content-type='related'] {
   display: none !important;
 }
 
-.tab-content[tab-title='Home'] {
+/* Shorts In Subscriptions */
+.reel-shelf-responsive-layout {
+  display: none !important;
+}
+
+/* Comments */
+.related-chips-slot-wrapper >:nth-child(3) {
+  display: none !important;
+}
+
+/* Related Videos */
+[section-identifier="related-items"] {
   display: none !important;
 }
