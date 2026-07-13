@@ -39,7 +39,7 @@ h3 {
 
   vertical-align: top;
   border-radius: 12px;
-  border: 1px solid #3a3b3d;
+  /* border: 1px solid #3a3b3d; */
 
   background: #2a2b2d98;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
@@ -50,7 +50,7 @@ h3 {
 /* Youtube, Instagram & Amazon */
 .card-box {
   width: 295px !important;
-  height: 276px !important;
+  height: 240px !important;
 }
 
 .card-content-align {
@@ -221,6 +221,13 @@ h3 {
   justify-content: space-between;
   margin-left: 10px;
   margin-bottom: 7px;
+}
+
+.vertical-divider {
+  border-left: 3px solid #ffffff0a; 
+  height: auto;            
+  margin: 0 15px;            
+  display: inline-block;     
 }
 
 /* Phone */

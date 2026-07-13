@@ -1,84 +1,75 @@
 document.addEventListener("DOMContentLoaded", () => {
-  setupYoutubeToggles();
-  setupInstagramToggles();
-  setupAmazonToggles();
-  setupWebBlackWhiteToggle();
+  let site = "youtube.";
+  setupToggle("ytBlur", site);
+  setupToggle("ytDelayedClick", site);
+  setupToggle("ytComments", site);
+
+  site = "instagram.";
+  setupToggle("instaBlur", site);
+  setupToggle("instaDelayedClick", site);
+  setupToggle("instaChoppyVideo", site);
+  setupToggle("instaStories", site);
+  setupToggle("instaPosts", site);
+
+  site = "amazon.";
+  setupToggle("amazon", site, true);
+
+  site = "";
+  setupToggle("allBlackWhite", site);
+  setupToggle("onlyBlackWhite", site);
+  setupSaveButtonListeners("allBlackWhite", ["amazon."]);
+  setupSaveButtonListeners("onlyBlackWhite", ["youtube.com", "instagram.com"]);
+  displayBlackWhiteList("allBlackWhite", ["amazon."]);
+  displayBlackWhiteList("onlyBlackWhite", ["youtube.com", "instagram.com"]);
 });
 
-function setupYoutubeToggles() {
-  /* Black & White */
-  const ytBlackWhiteToggle = document.getElementById("ytBlackWhiteToggle");
-  if (!ytBlackWhiteToggle) return;
-  chrome.storage.sync.get(["ytBlackWhiteEnabled"], function (result) {
+function setupToggle(type, site, defaultEnabled = false) {
+  const toggle = document.getElementById(type + "Toggle");
+  if (!toggle) return;
+  chrome.storage.sync.get([type + "Enabled"], function (result) {
     const isEnabled =
-      result.ytBlackWhiteEnabled !== undefined
-        ? result.ytBlackWhiteEnabled
-        : false;
-    ytBlackWhiteToggle.checked = isEnabled;
+      result[type + "Enabled"] !== undefined
+        ? result[type + "Enabled"]
+        : defaultEnabled;
+    toggle.checked = isEnabled;
   });
 
-  ytBlackWhiteToggle.addEventListener("change", function () {
+  toggle.addEventListener("change", function () {
     const newState = this.checked;
-    chrome.storage.sync.set({ ytBlackWhiteEnabled: newState }, function () {});
+    chrome.storage.sync.set({ [type + "Enabled"]: newState }, function () {});
 
-    reloadYoutube();
-  });
+    let allTabs = false;
+    if (type == "allBlackWhite") {
+      if (newState == true) {
+        const onlyBlackWhiteToggle = document.getElementById(
+          "onlyBlackWhiteToggle",
+        );
+        onlyBlackWhiteToggle.checked = false;
+        chrome.storage.sync.set(
+          { onlyBlackWhiteEnabled: false },
+          function () {},
+        );
+      }
+      allTabs = true;
+    } else if (type == "onlyBlackWhite") {
+      if (newState == true) {
+        const allBlackWhiteToggle = document.getElementById(
+          "allBlackWhiteToggle",
+        );
+        allBlackWhiteToggle.checked = false;
+        chrome.storage.sync.set(
+          { allBlackWhiteEnabled: false },
+          function () {},
+        );
+      }
+      allTabs = true;
+    }
 
-  /* Blur */
-  const ytBlurToggle = document.getElementById("ytBlurToggle");
-  if (!ytBlurToggle) return;
-  chrome.storage.sync.get(["ytBlurEnabled"], function (result) {
-    const isEnabled =
-      result.ytBlurEnabled !== undefined ? result.ytBlurEnabled : false;
-    ytBlurToggle.checked = isEnabled;
-  });
-
-  ytBlurToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set({ ytBlurEnabled: newState }, function () {});
-
-    reloadYoutube();
-  });
-
-  /* Delayed Click*/
-  const ytDelayedClickToggle = document.getElementById("ytDelayedClickToggle");
-  if (!ytDelayedClickToggle) return;
-  chrome.storage.sync.get(["ytDelayedClickEnabled"], function (result) {
-    const isEnabled =
-      result.ytDelayedClickEnabled !== undefined
-        ? result.ytDelayedClickEnabled
-        : false;
-    ytDelayedClickToggle.checked = isEnabled;
-  });
-
-  ytDelayedClickToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set(
-      { ytDelayedClickEnabled: newState },
-      function () {},
-    );
-
-    reloadYoutube();
-  });
-
-  /* Youtube Show Comments */
-  const ytCommentsToggle = document.getElementById("ytCommentsToggle");
-  if (!ytCommentsToggle) return;
-  chrome.storage.sync.get(["ytCommentsEnabled"], function (result) {
-    const isEnabled =
-      result.ytCommentsEnabled !== undefined ? result.ytCommentsEnabled : false;
-    ytCommentsToggle.checked = isEnabled;
-  });
-
-  ytCommentsToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set({ ytCommentsEnabled: newState }, function () {});
-
-    reloadYoutube();
+    reloadTabs(site, allTabs);
   });
 }
 
-function reloadYoutube() {
+function reloadTabs(site, allTabs = false) {
   chrome.tabs.query({}, function (tabs) {
     tabs.forEach((tab) => {
       if (!tab.url) return;
@@ -87,229 +78,65 @@ function reloadYoutube() {
         const urlObj = new URL(tab.url);
         const hostname = urlObj.hostname;
 
-        if (hostname.includes("youtube.") && tab.id) {
+        if ((allTabs || hostname.includes(site)) && tab.id) {
           chrome.tabs.reload(tab.id);
         }
       } catch (e) {
-        console.error("Skipping unparseable tab URL structure:", e);
+        console.error("", e);
       }
     });
   });
 }
 
-function setupInstagramToggles() {
-  const instaBlackWhiteToggle = document.getElementById(
-    "instaBlackWhiteToggle",
-  );
-  if (!instaBlackWhiteToggle) return;
-  chrome.storage.sync.get(["instaBlackWhiteEnabled"], function (result) {
-    const isEnabled =
-      result.instaBlackWhiteEnabled !== undefined
-        ? result.instaBlackWhiteEnabled
-        : false;
-    instaBlackWhiteToggle.checked = isEnabled;
+function setupSaveButtonListeners(type, defaultList = []) {
+  const textArea = document.getElementById(type + "Input");
+  const saveBtn = document.getElementById(type + "SaveBtn");
+
+  textArea.addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      saveBtn.click();
+    }
   });
 
-  instaBlackWhiteToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set(
-      { instaBlackWhiteEnabled: newState },
-      function () {},
-    );
+  if (!saveBtn || !textArea) return;
 
-    reloadInsta();
-  });
+  saveBtn.addEventListener("click", function () {
+    const newSite = textArea.value.trim().toLowerCase();
 
-  /* Blur */
-  const instaBlurToggle = document.getElementById("instaBlurToggle");
-  if (!instaBlurToggle) return;
-  chrome.storage.sync.get(["instaBlurEnabled"], function (result) {
-    const isEnabled =
-      result.instaBlurEnabled !== undefined ? result.instaBlurEnabled : false;
-    instaBlurToggle.checked = isEnabled;
-  });
+    if (newSite.length === 0) return;
 
-  instaBlurToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set({ instaBlurEnabled: newState }, function () {});
+    chrome.storage.sync.get([type + "List"], function (result) {
+      const blackWhiteList = result[type + "List"] || defaultList;
 
-    reloadInsta();
-  });
-
-  /* Delayed Click*/
-  const instaDelayedClickToggle = document.getElementById(
-    "instaDelayedClickToggle",
-  );
-  if (!instaDelayedClickToggle) return;
-  chrome.storage.sync.get(["instaDelayedClickEnabled"], function (result) {
-    const isEnabled =
-      result.instaDelayedClickEnabled !== undefined
-        ? result.instaDelayedClickEnabled
-        : false;
-    instaDelayedClickToggle.checked = isEnabled;
-  });
-
-  instaDelayedClickToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set(
-      { instaDelayedClickEnabled: newState },
-      function () {},
-    );
-
-    reloadInsta();
-  });
-
-  /* Choppy Video*/
-  const instaChoppyVideoToggle = document.getElementById(
-    "instaChoppyVideoToggle",
-  );
-  if (!instaChoppyVideoToggle) return;
-  chrome.storage.sync.get(["instaChoppyVideoEnabled"], function (result) {
-    const isEnabled =
-      result.instaChoppyVideoEnabled !== undefined
-        ? result.instaChoppyVideoEnabled
-        : false;
-    instaChoppyVideoToggle.checked = isEnabled;
-  });
-
-  instaChoppyVideoToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set(
-      { instaChoppyVideoEnabled: newState },
-      function () {},
-    );
-
-    reloadInsta();
-  });
-
-  /* Insta Show Stories */
-  const instaStoriesToggle = document.getElementById("instaStoriesToggle");
-  if (!instaStoriesToggle) return;
-  chrome.storage.sync.get(["instaStoriesEnabled"], function (result) {
-    const isEnabled =
-      result.instaStoriesEnabled !== undefined
-        ? result.instaStoriesEnabled
-        : false;
-    instaStoriesToggle.checked = isEnabled;
-  });
-
-  instaStoriesToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set({ instaStoriesEnabled: newState }, function () {});
-
-    reloadInsta();
-  });
-
-  /* Insta Show Posts */
-  const instaPostsToggle = document.getElementById("instaPostsToggle");
-  if (!instaPostsToggle) return;
-  chrome.storage.sync.get(["instaPostsEnabled"], function (result) {
-    const isEnabled =
-      result.instaPostsEnabled !== undefined ? result.instaPostsEnabled : false;
-    instaPostsToggle.checked = isEnabled;
-  });
-
-  instaPostsToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set({ instaPostsEnabled: newState }, function () {});
-
-    reloadInsta();
-  });
-}
-
-function reloadInsta() {
-  chrome.tabs.query({}, function (tabs) {
-    tabs.forEach((tab) => {
-      if (!tab.url) return;
-
-      try {
-        const urlObj = new URL(tab.url);
-        const hostname = urlObj.hostname;
-
-        if (hostname.includes("instagram.") && tab.id) {
-          chrome.tabs.reload(tab.id);
-        }
-      } catch (e) {
-        console.error("Skipping unparseable tab URL structure:", e);
+      if (!blackWhiteList.includes(newSite)) {
+        blackWhiteList.push(newSite);
       }
+
+      chrome.storage.sync.set({ [type + "List"]: blackWhiteList }, function () {
+        console.log("Site added successfully:", newSite);
+        textArea.value = "";
+
+        // displayBlackWhiteList();
+        reloadTabs("", true);
+      });
     });
   });
 }
 
-function setupAmazonToggles() {
-  const amazonToggle = document.getElementById("amazonToggle");
-
-  if (!amazonToggle) return;
-
-  chrome.storage.sync.get(["amazonEnabled"], function (result) {
-    const isEnabled =
-      result.amazonEnabled !== undefined ? result.amazonEnabled : true;
-
-    amazonToggle.checked = isEnabled;
-  });
-
-  amazonToggle.addEventListener("change", function () {
-    const newState = this.checked;
-
-    chrome.storage.sync.set({ amazonEnabled: newState }, function () {});
-    reloadAmazon();
-  });
-}
-
-function reloadAmazon() {
-  chrome.tabs.query({}, function (tabs) {
-    tabs.forEach((tab) => {
-      if (!tab.url) return;
-
-      try {
-        const urlObj = new URL(tab.url);
-        const hostname = urlObj.hostname;
-
-        if (hostname.includes("amazon.") && tab.id) {
-          chrome.tabs.reload(tab.id);
-        }
-      } catch (e) {
-        console.error("Skipping unparseable tab URL structure:", e);
-      }
-    });
-  });
-}
-
-/* Black & White Filter */
-function setupWebBlackWhiteToggle() {
-  const webBlackWhiteToggle = document.getElementById("webBlackWhiteToggle");
-  if (!webBlackWhiteToggle) return;
-  chrome.storage.sync.get(["webBlackWhiteEnabled"], function (result) {
-    const isEnabled =
-      result.webBlackWhiteEnabled !== undefined
-        ? result.webBlackWhiteEnabled
-        : false;
-    webBlackWhiteToggle.checked = isEnabled;
-  });
-
-  webBlackWhiteToggle.addEventListener("change", function () {
-    const newState = this.checked;
-    chrome.storage.sync.set({ webBlackWhiteEnabled: newState }, function () {});
-
-    reloadAffectedTabs();
-  });
-  displayColoredSites();
-  setupSaveButtonListener();
-}
-
-function displayColoredSites() {
-  const listContainer = document.getElementById("colored-sites-list");
+function displayBlackWhiteList(type, defaultList = []) {
+  const listContainer = document.getElementById(type + "List");
   if (!listContainer) return;
 
-  chrome.storage.sync.get(["coloredSites"], function (result) {
-    const coloredSites = result.coloredSites || [];
+  chrome.storage.sync.get([type + "List"], function (result) {
+    const blackWhiteList = result[type + "List"] || defaultList;
     listContainer.innerHTML = "";
 
-    coloredSites.forEach((site, index) => {
+    blackWhiteList.forEach((site, index) => {
       const siteRowHTML = `
         <div class="colored-site">
-            <span>${site}</span>
-            <button class="btn-circle btn-remove" data-index="${index}">
+            <span class="toggle-label">${site}</span>
+            <button class="btn-circle ${type}RemoveBtn" data-index="${index}">
                 <svg xmlns="http://w3.org" viewBox="0 0 24 24" class="minus-icon">
                     <path d="M19 11H5a1 1 0 0 0 0 2h14a1 1 0 0 0 0-2z" />
                 </svg>
@@ -319,83 +146,20 @@ function displayColoredSites() {
       listContainer.insertAdjacentHTML("beforeend", siteRowHTML);
     });
 
-    attachRemoveListeners(coloredSites);
+    setupRemoveBtnListeners(type, blackWhiteList);
   });
 }
 
-function setupSaveButtonListener() {
-  const textarea = document.getElementById("site-input");
-  const saveBtn = document.getElementById("saveBtn");
-
-  textarea.addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      saveBtn.click();
-    }
-  });
-
-  if (!saveBtn || !textarea) return;
-
-  saveBtn.addEventListener("click", function () {
-    const newSite = textarea.value.trim().toLowerCase();
-
-    if (newSite.length === 0) return;
-
-    chrome.storage.sync.get(["coloredSites"], function (result) {
-      const currentList = result.coloredSites || [];
-
-      if (!currentList.includes(newSite)) {
-        currentList.push(newSite);
-      }
-
-      chrome.storage.sync.set({ coloredSites: currentList }, function () {
-        console.log("Site added successfully:", newSite);
-        textarea.value = "";
-
-        displayColoredSites();
-        reloadAffectedTabs();
-      });
-    });
-  });
-}
-
-function attachRemoveListeners(currentList) {
-  const removeButtons = document.querySelectorAll(".btn-remove");
+function setupRemoveBtnListeners(type, blackWhiteList) {
+  const removeButtons = document.querySelectorAll(`.${type}RemoveBtn`);
 
   removeButtons.forEach((button) => {
     button.addEventListener("click", function () {
       const targetIndex = parseInt(this.getAttribute("data-index"));
-      currentList.splice(targetIndex, 1);
+      blackWhiteList.splice(targetIndex, 1);
 
-      chrome.storage.sync.set({ coloredSites: currentList }, function () {
-        displayColoredSites();
-        reloadAffectedTabs();
-      });
-    });
-  });
-}
-
-function reloadAffectedTabs() {
-  chrome.storage.sync.get(["coloredSites"], function (result) {
-    const coloredSites = result.coloredSites || [];
-
-    chrome.tabs.query({}, function (tabs) {
-      tabs.forEach((tab) => {
-        if (!tab.url) return;
-
-        try {
-          const urlObj = new URL(tab.url);
-          const hostname = urlObj.hostname;
-
-          const isColored = coloredSites.some((site) =>
-            hostname.includes(site),
-          );
-          if (tab.id) {
-            chrome.tabs.reload(tab.id);
-          }
-        } catch (e) {
-          console.error("Skipping unparseable tab URL structure:", e);
-        }
+      chrome.storage.sync.set({ [type + "List"]: blackWhiteList }, function () {
+        reloadTabs("", true);
       });
     });
   });

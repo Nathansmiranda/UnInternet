@@ -1,54 +1,45 @@
-chrome.storage.sync.get(["coloredSites"], function (result) {
-  const coloredSites = result.coloredSites || [];
-  const currentHost = window.location.hostname;
-  let isColored = false;
+getBlackWhiteList("allBlackWhite", ["amazon."]);
+getBlackWhiteList("onlyBlackWhite", ["youtube.com","instagram.com"]);
 
-  if (currentHost.includes("youtube.")) {
-    chrome.storage.sync.get(["ytBlackWhiteEnabled"], function (result) {
-      const ytBlackWhiteEnabled =
-        result.ytBlackWhiteEnabled !== undefined
-          ? result.ytBlackWhiteEnabled
-          : false;
-      isColored = !ytBlackWhiteEnabled;
-      blackWhite(isColored);
-    });
-  } else if (currentHost.includes("instagram.")) {
-    chrome.storage.sync.get(["instaBlackWhiteEnabled"], function (result) {
-      const instaBlackWhiteEnabled =
-        result.instaBlackWhiteEnabled !== undefined
-          ? result.instaBlackWhiteEnabled
-          : false;
-      isColored = !instaBlackWhiteEnabled;
+function getBlackWhiteList(type, defaultList = []) {
+  chrome.storage.sync.get([type + "Enabled"], function (result) {
+    const isEnabled =
+      result[type + "Enabled"] !== undefined ? result[type + "Enabled"] : false;
 
-      blackWhite(isColored);
-    });
-  } else if (currentHost.includes("amazon.")) {
-    isColored = true;
-    blackWhite(isColored);
-  } else {
-    chrome.storage.sync.get(["webBlackWhiteEnabled"], function (result) {
-      const webBlackWhiteEnabled =
-        result.webBlackWhiteEnabled !== undefined
-          ? result.webBlackWhiteEnabled
-          : false;
+    console.log(isEnabled + "isEnabled");
+    if (isEnabled) {
+      chrome.storage.sync.get([type + "List"], function (result) {
+        const blackWhiteList = result[type + "List"] || defaultList;
+        console.log(blackWhiteList);
+        const currentHost = window.location.hostname;
 
-      if (webBlackWhiteEnabled) {
-        isColored = coloredSites.some((site) => currentHost.includes(site));
-        blackWhite(isColored);
-      }
-    });
-  }
-});
+        const isSiteListed = blackWhiteList.some((site) =>
+          currentHost.includes(site),
+        );
 
-function blackWhite(isColored) {
-  if (!isColored) {
-    const styleNode = document.createElement("style");
-    styleNode.textContent = "html { filter: grayscale(100%) !important; }";
+        if (type == "allBlackWhite" && !isSiteListed) {
+    console.log("filtering all");
 
-    if (document.head) {
-      document.head.appendChild(styleNode);
-    } else if (document.documentElement) {
-      document.documentElement.appendChild(styleNode);
+          filterBlackWhite();
+        }
+        else if (type == "onlyBlackWhite" && isSiteListed) {
+    console.log("filtering only");
+
+          filterBlackWhite();
+        }
+          
+      });
     }
+  });
+}
+
+function filterBlackWhite() {
+  const styleNode = document.createElement("style");
+  styleNode.textContent = "html { filter: grayscale(100%) !important; }";
+
+  if (document.head) {
+    document.head.appendChild(styleNode);
+  } else if (document.documentElement) {
+    document.documentElement.appendChild(styleNode);
   }
 }

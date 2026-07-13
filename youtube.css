@@ -57,7 +57,9 @@ ytd-two-column-browse-results-renderer[page-subtype='home']
 
 /* End Screen */
 .ytp-fullscreen-grid,
-#main.ytd-merch-shelf-renderer,
+#main.ytd-merch-shelf-renderer {
+  display: none !important;
+}
 
 /* Move Searchbar Up */
 

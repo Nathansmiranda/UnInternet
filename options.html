@@ -21,13 +21,6 @@
             </div>
 
             <div class="toggle-row">
-                <span class="toggle-label">Black & White</span>
-                <label class="switch">
-                    <input id="ytBlackWhiteToggle" type="checkbox" class="checkbox">
-                    <span class="slider"></span>
-                </label>
-            </div>
-            <div class="toggle-row">
                 <span class="toggle-label">Blur Images & Videos</span>
                 <label class="switch">
                     <input id="ytBlurToggle" type="checkbox" class="checkbox">
@@ -56,13 +49,7 @@
                 <img class="platform-logo logo-insta" src="images/insta_logo.png" alt="Instagram logo">
                 <h3 class="platform-label-spaced">Instagram</h3>
             </div>
-            <div class="toggle-row">
-                <span class="toggle-label">Black & White</span>
-                <label class="switch">
-                    <input id="instaBlackWhiteToggle" type="checkbox" class="checkbox">
-                    <span class="slider"></span>
-                </label>
-            </div>
+
             <div class="toggle-row">
                 <span class="toggle-label">Blur Images & Videos</span>
                 <label class="switch">
@@ -105,7 +92,6 @@
                 <img class="platform-logo" style="opacity: 0.8;" src="images/amazon_logo.png" alt="Amazon logo">
             </div>
 
-            <span class="toggle-label" style="margin: 5px 0px 10px 7px">Black & White Always Off</span>
             <div class="toggle-row">
                 <span class="toggle-label">UnInternet UI</span>
                 <label class="switch">
@@ -116,38 +102,72 @@
         </div>
     </div>
 
-    <div style="display: flex;">
-        <div class="card" style="height: auto;">
+    <div style="display: flex; gap: 20px;">
+        <div class="card" style="height: auto; width: 750px; gap: 20px; box-sizing: border-box; align-items: center;">
+            <h3 style="margin: 0">Black & White Filter</h3>
+            <div style="display: flex; gap: 20px; width: 100%;">
+                <div style="flex: 1;">
 
-            <div class="toggle-row"
-                style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+                    <div class="toggle-row"
+                        style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 20px;">
 
-                <h3 style="margin: 0">Black & White Filter</h3>
+                        <h4 style="margin: 0">All Sites Except</h4>
 
-                <label class="switch">
-                    <input id="webBlackWhiteToggle" type="checkbox" class="checkbox">
-                    <span class="slider"></span>
-                </label>
+                        <label class="switch">
+                            <input id="allBlackWhiteToggle" type="checkbox" class="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="input-row">
+                        <input id="allBlackWhiteInput" type="text" class="site-input" placeholder="example.com">
+                        <button id="allBlackWhiteSaveBtn" class="btn-circle btn-add">
+                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" class="plus-icon">
+                                <path
+                                    d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="allBlackWhiteList"></div>
+
+                </div>
+                <div class="vertical-divider"></div>
+                <div style="flex: 1;">
+
+                    <div class="toggle-row"
+                        style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+
+                        <h4 style="margin: 0">These Sites Only</h4>
+
+                        <label class="switch">
+                            <input id="onlyBlackWhiteToggle" type="checkbox" class="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="input-row">
+                        <input id="onlyBlackWhiteInput" type="text" class="site-input" placeholder="example.com">
+                        <button id="onlyBlackWhiteSaveBtn" class="btn-circle btn-add">
+                            <svg xmlns="http://w3.org" viewBox="0 0 24 24" class="plus-icon">
+                                <path
+                                    d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="onlyBlackWhiteList"></div>
+
+                </div>
             </div>
-            <h3 style="margin-left: 8px;">Colored Sites</h3>
 
-            <div class="input-row">
-                <input id="site-input" type="text" class="site-input" placeholder="example.com">
-                <button id="saveBtn" class="btn-circle btn-add">
-                    <svg xmlns="http://w3.org" viewBox="0 0 24 24" class="plus-icon">
-                        <path d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z" />
-                    </svg>
-                </button>
-            </div>
-            <div id="colored-sites-list"></div>
 
         </div>
 
         <div class="card"
-            style="height: auto; display: flex; flex-direction: row; align-items: center; gap: 15px; margin-left: 30px;">
+            style="height: auto; display: flex; flex-direction: row; align-items: center; gap: 6px;">
             <div style="display: flex; flex-direction: column; align-items: center;">
-                <img class="phone" src="images/phone.png">
                 <br>
+                <img class="phone" src="images/phone.png">
+                <br><br>
                 <img src="images/quetta.png" style="width: 40px; height: auto; border-radius: 5px;">
             </div>
             <div>
@@ -156,18 +176,15 @@
                     <span style="font-size: 16px;">
                         Apps can't be modified like websites. Uninstall/disable addictive apps &
                         use their websites instead.
-                        <br>Chrome Mobile doesn't support extensions, Quetta Browser is a great
+                        <br><br>Chrome Mobile doesn't support extensions, Quetta Browser is a great
                         alternative that does.
                         <br>
 
                     </span>
                 </div>
             </div>
-
         </div>
     </div>
-
-
     <span class="top-centered-span">
         <a href="https://chromewebstore.google.com/detail/uninternet/ihgeijoonjmdfkamhpgoedplnmbencgd?utm_source=ext_sidebar&hl=en-US"
             target="_blank" class="card" style="width: 200px; display: block; text-decoration: none; color: unset;">
@@ -246,7 +263,8 @@
     <div style="display: flex;">
         <div class="card" style="width: 200px; height: auto; margin-right: 40px;">
             <h3 class="card-heading" style="margin-bottom: 15px; margin-left: 23px;">Contribute Code</h3>
-            <a href="https://github.com/Nathansmiranda/UnInternet" class="coffee-image-link coffee-btn-img" target="_blank" style="height: auto; background-color: black; border-radius: 12px; padding: 12px; display: inline-flex; align-items: center;
+            <a href="https://github.com/Nathansmiranda/UnInternet" class="coffee-image-link coffee-btn-img"
+                target="_blank" style="height: auto; background-color: black; border-radius: 12px; padding: 12px; display: inline-flex; align-items: center;
     justify-content: center;">
                 <img class="coffee-btn-img" src="images/github.png" style="height: 25px;">
             </a>
